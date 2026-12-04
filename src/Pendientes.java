@@ -13,17 +13,19 @@ public class Pendientes {
         }
         System.out.println(parejasDePendientes(numeros));
     }
-    public static Integer parejasDePendientes(int[] numeros){
-        int contador = 0;
-        List<Integer> numerosp = new ArrayList<>();
-        for (int numero : numeros){
-            if (!(numerosp.contains(numero))){
-                numerosp.add(numero);
-            }else{
-                numerosp.removeIf(Predicate.isEqual(numero));
-                contador++;
+    public static int parejasDePendientes(int[] Pendientes) {
+        Map<Integer,Integer> Parejas = new HashMap<>();
+        int Pares=0;
+        for (int pendiente : Pendientes) {
+            Parejas.put(pendiente, Parejas.getOrDefault(pendiente , 0) + 1);
+        }
+        for (Map.Entry<Integer, Integer> entry : Parejas.entrySet()) {
+            if (entry.getValue() > 1) {
+                Pares+=entry.getValue()/2;
             }
         }
-        return contador;
+        return Pares;
     }
+
+
 }
