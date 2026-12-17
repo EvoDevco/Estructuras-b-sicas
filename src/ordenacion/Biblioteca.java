@@ -9,8 +9,10 @@ public class Biblioteca {
         Libro libro4 = new Libro("El Principito", "Antoine de Saint-Exupéry", 96);
         Libro libro5 = new Libro("La Odisea", "Homero", 541);
         List<Libro> existencias = new ArrayList<>(List.of(libro1, libro2, libro3, libro4, libro5));
+        Collections.sort(existencias);
         for (Libro l : existencias) {
-            System.out.println("Titulo: " + l.getTitulo() + ", Autor: " + l.getAutor() + ", Páginas: " + l.getPaginas());
+            System.out.println("Titulo: " + l.getTitulo() + "\n Autor: " + l.getAutor() + "\n Páginas: " + l.getPaginas());
+            System.out.println("-----------------------------------");
         }
     }
 }
